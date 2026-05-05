@@ -8,7 +8,6 @@ public class PrefabPainterWindow : EditorWindow
     [MenuItem("Tools/Prefab Painter")]
     public static void OpenWindow()
     {
-
         GetWindow<PrefabPainterWindow>("Prefab Painter");
     }
 
@@ -28,7 +27,7 @@ public class PrefabPainterWindow : EditorWindow
         SceneView.duringSceneGui -= OnSceneGUI;
     }
 
-    // Aquí farem la interfície
+    // Aquí fem la interfície
     void OnGUI()
     {
         EditorGUILayout.LabelField("Prefabs disponibles", EditorStyles.boldLabel);
@@ -121,12 +120,12 @@ public class PrefabPainterWindow : EditorWindow
             }
         }
 
-        // Aquí després farem el drag per orientar
+        // Aquí fem el drag per orientar
         if (e.type == EventType.MouseDrag && e.button == 0 && lastInstance != null && !e.alt)
         {
             Undo.RecordObject(lastInstance.transform, "Rotate prefab");
 
-            float rotationAmount = e.delta.x; // pots escalar-ho si gira massa ràpid
+            float rotationAmount = e.delta.x; 
             lastInstance.transform.Rotate(Vector3.up, rotationAmount, Space.World);
 
             e.Use();
@@ -136,6 +135,8 @@ public class PrefabPainterWindow : EditorWindow
         {
             lastInstance = null; // ja no orientem més
         }
+
+
 
     }
 
