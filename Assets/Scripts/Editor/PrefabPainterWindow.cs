@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class PrefabPainterWindow : EditorWindow
 {
+    //Configuracio inicial de la finestra
     [MenuItem("Tools/Prefab Painter")]
     public static void OpenWindow()
     {
@@ -17,11 +18,13 @@ public class PrefabPainterWindow : EditorWindow
 
     GameObject lastInstance;
 
+    //Activem el listener del ratolí en escena
     void OnEnable()
     {
         SceneView.duringSceneGui += OnSceneGUI;
     }
 
+    //Desactivem el listener del ratolí en escena
     void OnDisable()
     {
         SceneView.duringSceneGui -= OnSceneGUI;
@@ -34,13 +37,14 @@ public class PrefabPainterWindow : EditorWindow
 
         int removeIndex = -1;
 
-        // Llista de prefabs
+        // Mostrem i gestionem la llista de prefabs
         for (int i = 0; i < prefabs.Count; i++)
         {
             EditorGUILayout.BeginHorizontal();
 
             prefabs[i] = (GameObject)EditorGUILayout.ObjectField(prefabs[i], typeof(GameObject), false);
 
+            //Botó per eliminar un prefab
             if (GUILayout.Button("X", GUILayout.Width(20)))
             {
                 removeIndex = i;
@@ -54,6 +58,7 @@ public class PrefabPainterWindow : EditorWindow
             prefabs.RemoveAt(removeIndex);
         }
 
+        //Boto per afegir un prefab
         if (GUILayout.Button("Afegir prefab"))
         {
             prefabs.Add(null);
@@ -70,6 +75,7 @@ public class PrefabPainterWindow : EditorWindow
                 noms[i] = prefabs[i] != null ? prefabs[i].name : "NULL";
             }
 
+            //Selector de prefab actiu
             selectedIndex = EditorGUILayout.Popup("Prefab actiu", selectedIndex, noms);
         }
         else
@@ -79,7 +85,7 @@ public class PrefabPainterWindow : EditorWindow
 
         EditorGUILayout.Space();
 
-        // Parent
+        // Selector del objecte pare
         parent = (Transform)EditorGUILayout.ObjectField("Pare a l'escena", parent, typeof(Transform), true);
     }
 
@@ -87,8 +93,10 @@ public class PrefabPainterWindow : EditorWindow
     // Aquí capturarem el ratolí a la Scene
     void OnSceneGUI(SceneView sceneView)
     {
+        //Captura els events del ratolí en escena
         Event e = Event.current;
 
+        //S'assegura que hi ha un prefab seleccionat
         if (prefabs.Count == 0 || prefabs[selectedIndex] == null)
             return;
 
@@ -99,6 +107,7 @@ public class PrefabPainterWindow : EditorWindow
             HandleUtility.AddDefaultControl(controlID);
         }
 
+        //Instanciar un prefab al fer clic
         if (e.type == EventType.MouseDown && e.button == 0 && !e.alt)
         {
             Ray ray = HandleUtility.GUIPointToWorldRay(e.mousePosition);
@@ -120,7 +129,7 @@ public class PrefabPainterWindow : EditorWindow
             }
         }
 
-        // Aquí fem el drag per orientar
+        // Rotar el prefab mentres arrosseguem el ratolí
         if (e.type == EventType.MouseDrag && e.button == 0 && lastInstance != null && !e.alt)
         {
             Undo.RecordObject(lastInstance.transform, "Rotate prefab");
@@ -131,6 +140,7 @@ public class PrefabPainterWindow : EditorWindow
             e.Use();
         }
 
+        //deixar anar el prefab
         if (e.type == EventType.MouseUp && e.button == 0)
         {
             lastInstance = null; // ja no orientem més
